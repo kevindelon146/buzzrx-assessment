@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: medicine-coupons-be
+
+  datasource:
+    url: jdbc:sqlite:medicine_coupons.db
+    driver-class-name: org.sqlite.JDBC
+    username:
+    password:
+  liquibase:
+   enabled: false
+  jpa:
+    open-in-view: false
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+      org:
+        hibernate:
+          envers:
+            audit_table_suffix: _AUD
+            store_data_at_delete: true
+            revision_field_name: rev
+            revision_type_field_name: revtype
+          jdbc:
+            time_zone=UTC:
+
+server:
+  port: 8080
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /index.html
+    display-request-duration: true
+
+api:
+  key: medicine-price-quote-project-my-pharmacy-team-key
+
